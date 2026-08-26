@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 38 73% 97%;
+    --foreground: 215 35% 24%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 35% 24%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 35% 24%;
+    --primary: 9 100% 71%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 42 100% 70%;
+    --secondary-foreground: 215 35% 24%;
+    --muted: 38 33% 94%;
+    --muted-foreground: 215 16% 45%;
+    --accent: 199 76% 73%;
+    --accent-foreground: 215 35% 24%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 38 25% 88%;
+    --input: 38 25% 88%;
+    --ring: 9 100% 71%;
+    --radius: 1.25rem;
+
+    --cream: 38 73% 97%;
+    --soft-yellow: 42 100% 70%;
+    --peach: 16 100% 70%;
+    --coral: 2 100% 72%;
+    --sky: 199 76% 73%;
+    --aqua: 168 67% 76%;
+    --lavender: 252 52% 81%;
+    --leaf: 121 39% 70%;
+    --navy: 215 35% 24%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv01";
+  }
+  ::selection {
+    background-color: hsl(var(--soft-yellow));
+    color: hsl(var(--navy));
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-fredoka), 'Fredoka', system-ui, sans-serif;
+  }
+  .font-body {
+    font-family: var(--font-nunito), 'Nunito', system-ui, sans-serif;
+  }
+
+  .text-gradient-warm {
+    background: linear-gradient(120deg, hsl(var(--coral)), hsl(var(--peach)), hsl(var(--soft-yellow)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-cool {
+    background: linear-gradient(120deg, hsl(var(--sky)), hsl(var(--lavender)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+  .glass-dark {
+    background: rgba(38, 54, 83, 0.45);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .clay {
+    box-shadow:
+      0 8px 24px -6px rgba(38, 54, 83, 0.12),
+      0 2px 6px -2px rgba(38, 54, 83, 0.08),
+      inset 0 1px 2px rgba(255, 255, 255, 0.7);
+  }
+  .clay-lg {
+    box-shadow:
+      0 20px 50px -12px rgba(38, 54, 83, 0.18),
+      0 6px 16px -6px rgba(38, 54, 83, 0.1),
+      inset 0 1px 3px rgba(255, 255, 255, 0.8);
+  }
+
+  .paper-tape {
+    position: absolute;
+    width: 90px;
+    height: 26px;
+    background: rgba(255, 217, 102, 0.7);
+    box-shadow: 0 2px 6px rgba(38, 54, 83, 0.15);
+  }
+  .paper-tape::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(90deg, transparent 0 6px, rgba(255,255,255,0.25) 6px 12px);
+  }
+}
+
+@layer utilities {
+  .doodle-underline {
+    position: relative;
+    display: inline-block;
+  }
+  .doodle-underline svg {
+    position: absolute;
+    left: -4%;
+    bottom: -0.35em;
+    width: 108%;
+    height: 0.5em;
+    pointer-events: none;
+  }
+
+  .mask-blob {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath fill='black' d='M100 8c30 0 54 10 70 28 16 18 22 42 22 64s-6 46-22 64-40 28-70 28-54-10-70-28-22-42-22-64 6-46 22-64S70 8 100 8z'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath fill='black' d='M100 8c30 0 54 10 70 28 16 18 22 42 22 64s-6 46-22 64-40 28-70 28-54-10-70-28-22-42-22-64 6-46 22-64S70 8 100 8z'/%3E%3C/svg%3E");
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .bg-grid-soft {
+    background-image: radial-gradient(hsl(var(--navy) / 0.04) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
